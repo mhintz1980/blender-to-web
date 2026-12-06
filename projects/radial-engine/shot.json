@@ -1,0 +1,13 @@
+{
+ "what": "The Cormorant's shot: 24 seconds in a dark workshop. The engine stands still while the camera drifts; at 6 s the crank is turned (slowly at first, catching at 7-8 s), spins up to a lazy idle by 16 s, winds down from 20 s and rests by 24 s. The camera orbits slowly the whole time and pushes in to the barrel window of cylinder 3 (80 deg) between 8 and 12 s, holds through the idle, pulls back by 24 s.",
+ "fps": 24,
+ "frames": 576,
+ "width": 1920,
+ "height": 1080,
+ "curves": {
+  "crank": [[0.0, 0.0], [6.0, 0.0], [6.5, 15.0], [8.0, 120.0], [16.0, 2880.0], [20.0, 4320.0], [23.0, 5760.0], [24.0, 5760.0]],
+  "orbit": [[0.0, 0.0], [24.0, 1.0]],
+  "push": [[0.0, 1.0], [8.0, 1.0], [12.0, 0.42], [18.0, 0.42], [24.0, 1.0]]
+ },
+ "camera": {"radius": 2.4, "height": 0.86, "lens_mm": 55, "look_at": [0.0, 0.0, 1.06], "start_deg": -70, "sweep_deg": 42}
+}
