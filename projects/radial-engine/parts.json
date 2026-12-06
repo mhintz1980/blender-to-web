@@ -1,0 +1,169 @@
+{
+ "name": "Meridian Aero Works R-9 'Cormorant': a fictional nine-cylinder air-cooled radial engine on a welded test stand, with two museum cutaway cylinders",
+ "version": "v2, after the parts inspector: stand arms moved to the uneven angles 20, 100, 220, 300 deg (v1 had 45+90k, 5 deg from the barrels at r 0.40; even 90-degree spacing cannot avoid the 40-degree cylinder array - 20+90k put an arm exactly on cylinder 6 at 200 deg - so the mounts are uneven, each in a mid-gap); the harness ring is four arcs with 20-degree gaps at the arm angles, plus two magneto stub conduits (the ring was joined to nothing); pushrod tubes moved off the barrel band to x -0.075 and +0.135 (they ran through the barrels); bounds y tightened to +/- 0.68; stand legs and braces given numbers (vertical posts and diagonals, not A-frames).",
+ "source": "Concept c1 and its flat views in views/ (hero, front, side, top, rear, closeup_cylinders, closeup_ignition, closeup_exhaust_stand). Side view used for x-stations and lengths, front view for angles and counts, close-ups for small hardware. Where any picture disagrees with this file, THIS FILE wins.",
+ "units": "metres",
+ "root": "CORMORANT",
+ "axis": "X",
+ "origin_height": 1.06,
+ "tolerance": 0.002,
+ "conventions": {
+  "root_space": "X is the crank axis, +X aft toward the accessories, x 0 at the cylinder plane. Y left, Z up, in engine attitude. Root sits at world z 1.06 on the stand; root-space z -1.06 is the floor.",
+  "angles": "Degrees round the X axis, 0 = +Z (straight up, cylinder 1), positive toward +Y. kit.polar(x, r, deg) gives the point. Cylinder k sits at 40(k-1) degrees. The crank pin points at cylinder 1 when the crank angle is 0.",
+  "symmetry": "Cylinders, pads, flanges, stubs, intake ports, baffles and rocker covers at 0 + 40k (cylinder 1 at 0, up; cyl 3 at 80 has the barrel cutaway, cyl 6 at 200 the head cutaway). Stand arms and harness gaps at 20, 100, 220, 300 deg (uneven mount angles, each in a mid-gap between cylinders: 20 deg of arc at r 0.40 is 0.139 m, barrels 0.0775 + arm 0.03; even 90-degree steps would land an arm on cylinder 6 at 200 deg). Ring through-bolts 20 + 40k. Cover bolts 15 + 30k. Spinner bolts 30 + 60k. Ignition leads run at cylinder angle +/- 6 deg. Exhaust hanger straps at 140 and 320."
+ },
+ "bounds": {"min": [-0.54, -0.68, -1.06], "max": [0.50, 0.68, 0.67]},
+ "stations": {"spinner_tip": -0.54, "hub_face": -0.46, "cover_front": -0.26, "drum_front": -0.05, "cyl_center": 0.03, "drum_rear": 0.11, "rear_ring_rear": 0.19, "deck_rear": 0.26, "harness_ring": 0.32, "collector_ring": 0.21, "tailpipe_end": 0.39, "bulkhead_front": 0.40, "bulkhead_rear": 0.46, "floor": -1.06},
+ "parts": {
+  "10_crankcase": {
+   "what": "The painted crankcase: conical front cover, front ring, the cylinder-mounting drum with nine pads, rear ring with the four stand-mount bosses, and the rear accessory deck.",
+   "envelope": {"min": [-0.26, -0.33, -0.33], "max": [0.26, 0.33, 0.33], "r_max": 0.33},
+   "material": "engine_green rings, drum and deck; gunmetal front cover; steel_bare bolts",
+   "attaches_to": ["80_stand"],
+   "items": [
+    {"id": "front_cover", "x": [-0.26, -0.17], "r": [0.10, 0.29], "note": "conical lathe; centre boss with a shaft bore r 0.062"},
+    {"id": "cover_bolts", "count": 12, "at_r": 0.24, "r": 0.008, "x": [-0.19, -0.17], "angles": "15 + 30k", "note": "hex heads standing proud on the cover joint"},
+    {"id": "ring_front", "x": [-0.17, -0.05], "r": [0.27, 0.29]},
+    {"id": "ring_drum", "x": [-0.05, 0.11], "r": [0.28, 0.30], "note": "main bearing drum; inner bore r 0.28; the rod assembly sweeps r 0.19 inside it"},
+    {"id": "pads", "count": 9, "r": [0.30, 0.33], "x": [-0.05, 0.11], "angles": "0 + 40k", "note": "cylinder pads, each 24 degrees wide; 30_cylinders' flanges bolt onto them"},
+    {"id": "through_bolts", "count": 18, "at_r": 0.28, "r": 0.007, "angles": "20 + 40k", "note": "nine along the front ring (x -0.16 to -0.06) and nine along the rear ring (x 0.12 to 0.18), heads proud"},
+    {"id": "ring_rear", "x": [0.11, 0.19], "r": [0.27, 0.29]},
+    {"id": "mount_bosses", "count": 4, "at_r": 0.32, "r": 0.015, "x": [0.15, 0.19], "angles": "20, 100, 220, 300", "note": "threaded bosses on the rear ring rim at uneven angles, each in a mid-gap between cylinders; 80_stand's arms bolt to them"},
+    {"id": "rear_deck", "x": [0.19, 0.26], "r": [0.10, 0.29], "note": "conical accessory deck; pads on its aft face at x 0.26: magnetos at 65 and 245 deg, oil pump 155, fuel pump 295, tach drive 20, carb dish 335, all at r 0.19; 10_crankcase builds the pads"}
+   ]
+  },
+  "20_crank_assembly": {
+   "what": "The rotating core: crankshaft with its single throw, prop shaft, hub and spinner, master rod, eight link rods, nine pistons. This is what the cutaways show moving.",
+   "envelope": {"min": [-0.54, -0.22, -0.22], "max": [0.18, 0.22, 0.22], "r_max": 0.22},
+   "material": "steel_bare polished shaft, rods and pistons; chrome spinner and hub; gunmetal webs",
+   "attaches_to": ["10_crankcase"],
+   "items": [
+    {"id": "prop_shaft", "x": [-0.44, -0.26], "r": 0.055, "note": "turns in the front cover bore (r 0.062)"},
+    {"id": "hub", "x": [-0.46, -0.40], "r": [0.16, 0.06], "note": "conical prop hub; the spinner covers it"},
+    {"id": "spinner", "x": [-0.54, -0.44], "r": [0.015, 0.185], "note": "polished cone over the hub"},
+    {"id": "spinner_bolts", "count": 6, "at_r": 0.175, "r": 0.007, "x": [-0.445, -0.435], "angles": "30 + 60k", "note": "backplate bolts round the spinner base"},
+    {"id": "crank_front_journal", "x": [-0.26, -0.06], "r": 0.06},
+    {"id": "webs_and_pin", "x": [-0.06, 0.06], "r": 0.135, "note": "single throw: two webs (x -0.06..-0.02 and 0.02..0.06) and the pin (x -0.02..0.02, r 0.045) offset 0.055 from the axis; pin points at cylinder 1 at crank angle 0; leave the pin axis per frame in ctx.shared['crank_pin']"},
+    {"id": "master_rod", "length": 0.45, "big_end_r": 0.10, "note": "from the pin to cylinder 1's wrist; I-beam 0.05 x 0.03; leaves wrist position per frame in ctx.shared['wrist_1']"},
+    {"id": "link_rods", "count": 8, "length": 0.41, "note": "articulated on knuckle pins at r 0.10 round the master rod big end, at 40k for k = 2..9; each leaves ctx.shared['wrist_k']"},
+    {"id": "pistons", "count": 9, "r": 0.076, "height": 0.10, "note": "flat crown, three ring grooves; crown radial position per frame: r = e*cos(phi_k) + sqrt(L^2 - e^2*sin^2(phi_k)), e = 0.055, L = 0.45 (master) or 0.41 (links), phi_k = crank angle - 40(k-1); sweeps r 0.295..0.505"}
+   ]
+  },
+  "30_cylinders": {
+   "what": "Nine cylinder assemblies: finned barrels with base flanges, aluminium heads, rocker covers, spark plugs, pushrod shroud tubes and sheet baffles. Cylinder 3 (80 deg) has the cutaway barrel, cylinder 6 (200 deg) the cutaway head.",
+   "envelope": {"min": [-0.06, -0.67, -0.67], "max": [0.16, 0.67, 0.67], "r_min": 0.29, "r_max": 0.67},
+   "material": "steel_bare barrels; alu_worn heads and rocker covers; brass plugs; steel_dark baffles and pushrod tubes; paint_signal cut faces",
+   "attaches_to": ["10_crankcase"],
+   "items": [
+    {"id": "barrels", "count": 9, "r": [0.30, 0.58], "x": [-0.05, 0.11], "bore_r": 0.0775, "angles": "0 + 40k", "note": "lathe profile with 23 fin rings, OD to r 0.57; inner bore r 0.0775 from r 0.30 to 0.575; cyl 3 (80 deg) has a cutaway window on its outer face, r 0.42..0.56, x 0.00..0.08, cut faces paint_signal"},
+    {"id": "flanges", "count": 9, "r": [0.30, 0.335], "x": [-0.06, 0.10], "note": "base flanges bolt onto the case pads"},
+    {"id": "hold_studs", "count": 36, "at_r": 0.325, "r": 0.006, "note": "four per flange at local angles +/- 8 and +/- 2.5 deg about the cylinder angle, steel_bare nuts"},
+    {"id": "heads", "count": 9, "r": [0.58, 0.66], "x": [-0.055, 0.115], "note": "aluminium, 12 head fins, combustion face at r 0.575; cyl 6 (200 deg) head has both rocker covers windowed, cut faces paint_signal"},
+    {"id": "rocker_covers", "count": 18, "at_r": 0.63, "x": [-0.04, 0.10], "note": "two per head, fore and aft, each 0.05 x 0.05 x 0.03, alu_worn"},
+    {"id": "plugs", "count": 18, "at_r": 0.615, "x": [-0.05, 0.105], "note": "one per rocker cover, angled 20 deg outward; brass shells; 50_ignition's leads end on them"},
+    {"id": "pushrod_tubes", "count": 18, "r": [0.29, 0.58], "tube_r": 0.016, "note": "two shroud tubes per cylinder at the cylinder angle, fore and aft of the barrel band: x -0.075 and +0.135, r 0.29..0.58, steel_dark"},
+    {"id": "baffles", "count": 9, "r": [0.33, 0.45], "x": [0.00, 0.08], "note": "stamped sheet shroud round each barrel, steel_dark, oil-stained; the ignition leads clip onto them"},
+    {"id": "intake_bosses", "count": 9, "at_r": 0.42, "x": [0.09, 0.13], "r": 0.022, "angles": "20 + 40k", "note": "on the trailing side of each barrel; 40_induction's pipes end on them"},
+    {"id": "port_bosses", "count": 9, "at_r": 0.60, "x": [0.115, 0.155], "r": 0.032, "angles": "0 + 40k", "note": "exhaust port rings on the head rear faces; 60_exhaust welds stubs onto them"}
+   ]
+  },
+  "40_induction": {
+   "what": "The induction ring round the rear case, nine intake pipes, the carburetor air dish on the deck and its connector pipe.",
+   "envelope": {"min": [0.09, -0.42, -0.42], "max": [0.34, 0.42, 0.42], "r_min": 0.10, "r_max": 0.42},
+   "material": "alu_worn ring, pipes and dish; steel_dark brackets",
+   "attaches_to": ["10_crankcase", "30_cylinders"],
+   "items": [
+    {"id": "ring", "r": [0.32, 0.34], "x": [0.11, 0.15], "note": "two bolted halves, joints at 90 and 270 deg"},
+    {"id": "pipes", "count": 9, "angles": "20 + 40k", "r": [0.33, 0.42], "x": [0.09, 0.13], "tube_r": 0.022, "note": "swept bends, bend radius 0.05, end on the intake bosses"},
+    {"id": "dish", "angle": 335, "r": [0.10, 0.24], "x": [0.26, 0.33], "note": "round carburetor air dish on the deck aft face, alu_worn"},
+    {"id": "connector", "tube_r": 0.028, "note": "curved pipe from the dish rim (335 deg, r 0.24, x 0.26) to the ring (340 deg, r 0.34, x 0.15)"},
+    {"id": "brackets", "count": 3, "r": [0.27, 0.34], "x": [0.11, 0.15], "angles": "0, 120, 240", "note": "strap brackets to the rear ring rim, steel_dark"}
+   ]
+  },
+  "50_ignition": {
+   "what": "Two magnetos on the rear deck, the harness ring behind them and eighteen braided leads running out to the plugs.",
+   "envelope": {"min": [-0.05, -0.62, -0.62], "max": [0.36, 0.62, 0.62], "r_min": 0.115, "r_max": 0.62},
+   "material": "gunmetal magnetos; braid leads; brass terminals; rubber boots",
+   "attaches_to": ["10_crankcase", "30_cylinders"],
+   "items": [
+    {"id": "magnetos", "count": 2, "angles": "65, 245", "at_r": 0.19, "body_r": 0.075, "x": [0.26, 0.34], "note": "cylindrical bodies with end caps and drive dogs, on the deck pads"},
+    {"id": "harness_ring", "count": 4, "r": 0.34, "x": [0.30, 0.34], "tube_r": 0.02, "note": "four arc segments with 20-degree gaps centred on the arm angles 20, 100, 220, 300 (the stand arms pass through the gaps); segment arcs are 60, 100, 60 and 60 degrees"},
+    {"id": "magneto_stubs", "count": 2, "tube_r": 0.014, "angles": "65, 245", "note": "short conduits from each magneto's rear cap (x 0.34) curving out to the harness ring at r 0.34, x 0.32"},
+    {"id": "leads", "count": 18, "r": [0.34, 0.615], "x": [-0.05, 0.32], "tube_r": 0.006, "note": "braided, run in pairs up each cylinder's shroud at the cylinder angle +/- 6 deg, brass terminals both ends, rubber boots at the plugs, nine clips pair them on the baffles"}
+   ]
+  },
+  "60_exhaust": {
+   "what": "Nine exhaust stubs into the heat-blued collector ring, the downturned tailpipe and two hanger straps.",
+   "envelope": {"min": [0.13, -0.71, -0.71], "max": [0.40, 0.71, 0.71], "r_min": 0.28, "r_max": 0.71},
+   "material": "heat_blued stubs, collector ring and tailpipe; steel_dark straps",
+   "attaches_to": ["30_cylinders", "10_crankcase"],
+   "items": [
+    {"id": "stubs", "count": 9, "angles": "0 + 40k", "r": [0.52, 0.63], "x": [0.14, 0.19], "tube_r": 0.028, "note": "swept bends, bend radius 0.04, from the port bosses (r 0.60, x 0.155) to the ring (r 0.56, x 0.19)"},
+    {"id": "collector", "r": [0.515, 0.605], "x": [0.165, 0.255], "note": "welded from two half-rings; heat gradient hottest at the stubs"},
+    {"id": "tailpipe", "r": [0.56, 0.645], "x": [0.21, 0.39], "tube_r": [0.045, 0.055], "note": "from the ring at 270 deg, angled 25 deg down and aft; clears the bulkhead (r 0.46) and the legs (y +/- 0.35)"},
+    {"id": "straps", "count": 2, "angles": "140, 320", "r": [0.29, 0.56], "x": [0.17, 0.20], "note": "flat bar hangers from the rear ring rim to the collector"}
+   ]
+  },
+  "70_accessories": {
+   "what": "Rear-deck accessories: oil pump with its screen, fuel pump, tachometer drive, the oil jumpers between them and two data plates.",
+   "envelope": {"min": [0.22, -0.33, -0.33], "max": [0.37, 0.33, 0.33], "r_min": 0.115, "r_max": 0.33},
+   "material": "gunmetal pump bodies; brass fittings and plates; steel_dark brackets",
+   "attaches_to": ["10_crankcase"],
+   "items": [
+    {"id": "oil_pump", "angle": 155, "at_r": 0.19, "body_r": 0.0725, "x": [0.26, 0.33]},
+    {"id": "oil_screen", "angle": 155, "at_r": 0.19, "body_r": 0.04, "x": [0.33, 0.36], "note": "stacked aft of the pump"},
+    {"id": "fuel_pump", "angle": 295, "at_r": 0.19, "body_r": 0.05, "x": [0.26, 0.31]},
+    {"id": "tach_drive", "angle": 20, "at_r": 0.22, "body_r": 0.03, "x": [0.26, 0.30]},
+    {"id": "jumpers", "count": 2, "tube_r": 0.008, "note": "supply and return from the oil pump to the screen, one clipped pair"},
+    {"id": "data_plates", "count": 2, "at_r": 0.26, "x": [0.22, 0.235], "angles": "90, 270", "note": "brass, blank faces: engraving is a texture, not geometry"}
+   ]
+  },
+  "80_stand": {
+   "what": "The welded test stand: dished bulkhead plate, four engine-mount arms, two A-frame legs with braces, base rails on four casters, hazard plates. Built in world space; this envelope is written in root space (root z -1.06 is the floor).",
+   "envelope": {"min": [-0.30, -0.46, -1.06], "max": [0.50, 0.46, 0.46]},
+   "material": "paint_dark steel; hazard_yellow plates; rubber caster wheels",
+   "attaches_to": [],
+   "items": [
+    {"id": "bulkhead", "x": [0.40, 0.46], "r": [0.06, 0.46], "note": "dished steel plate with a centre hole r 0.06, paint_dark"},
+    {"id": "arms", "count": 4, "angles": "20, 100, 220, 300", "x": [0.17, 0.40], "r": [0.31, 0.40], "note": "0.06 x 0.06 box beams from the case bosses to the bulkhead face, at uneven angles each in a mid-gap between cylinders"},
+    {"id": "legs", "count": 2, "y": [-0.35, 0.35], "z": [-1.00, -0.44], "size": 0.08, "note": "vertical box posts, bolted to the bulkhead lower half and to the rails"},
+    {"id": "braces", "count": 4, "at": "from each post at z -0.75 diagonally to the rails at x -0.25 and 0.45", "size": 0.05, "note": "diagonal tubes in the x-z plane"},
+    {"id": "rails", "count": 2, "y": [-0.35, 0.35], "x": [-0.30, 0.50], "z": [-1.06, -1.00], "note": "100 x 50 box rails"},
+    {"id": "casters", "count": 4, "at": "y +/- 0.35, x -0.22 and 0.42", "r": 0.05, "z": [-1.06, -1.00]},
+    {"id": "hazard_plates", "count": 2, "at": "x 0.46 face, y +/- 0.20, z -0.10", "size": [0.18, 0.12], "note": "chequer plates, hazard_yellow"},
+    {"id": "data_plate", "count": 1, "at": "x 0.46 face, y 0, z 0.25", "size": [0.15, 0.10], "note": "brass, blank"}
+   ]
+  }
+ },
+ "interfaces": {
+  "case_to_cylinders": "Nine pads on the drum, 24 degrees wide at 0 + 40k, r 0.30..0.33, x -0.05..0.11. 10_crankcase builds the pads; 30_cylinders builds the flanges and the 36 hold-down studs at r 0.325.",
+  "case_to_crank": "The front cover bores r 0.062 at x -0.26..-0.17 for the prop shaft; the drum's inner bore r 0.28 carries the main journals (r 0.06, front x -0.26..-0.06, rear x 0.06..0.18). The rod assembly sweeps r 0.19, clear of the drum inner face by 0.09.",
+  "case_to_stand": "Four threaded bosses at r 0.31..0.33, x 0.15..0.19, at the uneven angles 20, 100, 220, 300 deg (each in a mid-gap between cylinders). 10_crankcase builds the bosses; 80_stand's arms bolt to them.",
+  "induction_to_cylinders": "Intake bosses at r 0.42, x 0.09..0.13, at 20 + 40k (the trailing side of each cylinder). 30_cylinders builds the bosses; 40_induction's pipes end on them.",
+  "induction_to_case": "The ring hugs the rear ring rim at r 0.32..0.34, x 0.11..0.15, held by three strap brackets at 0, 120 and 240 degrees. The carb dish bolts to the deck aft-face pad at 335 deg, r 0.19.",
+  "ignition_to_cylinders": "Plug bosses on the rocker covers at r 0.615, x -0.05 and 0.105. 30_cylinders builds the bosses; 50_ignition's leads end in brass terminals on them.",
+  "ignition_to_case": "Two magneto pads on the deck aft face at 65 and 245 deg, r 0.19, x 0.26. 10_crankcase builds the pads; 50_ignition bolts the magnetos to them. The harness ring is four arcs with 20-degree gaps centred on the arm angles 20, 100, 220, 300, so the stand arms pass through the gaps; the two magneto stub conduits feed the ring at 65 and 245 degrees.",
+  "exhaust_to_cylinders": "Nine port rings on the head rear faces at r 0.60, x 0.115..0.155, at 0 + 40k. 30_cylinders builds the port rings; 60_exhaust welds the stubs onto them.",
+  "exhaust_to_case": "Two hanger straps from the rear ring rim (r 0.27..0.29, x 0.19) to the collector at 140 and 320 degrees, x 0.17..0.20.",
+  "accessories_to_case": "Pads on the deck aft face (x 0.26) at r 0.19: oil pump 155 deg, fuel pump 295 deg, tach drive 20 deg. 10_crankcase builds the pads; 70_accessories bolts to them. The oil screen stacks aft of the oil pump at 155 deg; the two jumpers join them.",
+  "stand_to_floor": "80_stand is built in world space (floor z = 0 = root z -1.06). The bulkhead stands at x 0.40..0.46 root space; the arms reach forward to the case bosses at x 0.17.",
+  "cutaways": "Cylinder 3 (80 deg): barrel window cut r 0.42..0.56, x 0.00..0.08, outer face, cut faces paint_signal. Cylinder 6 (200 deg): both rocker covers windowed, cut faces paint_signal. The moving piston in cylinder 3 is visible through the window."
+ },
+ "shot_only_parts": {
+  "90_shot": "Camera and light: a 24 s workshop turntable. The engine is cranked slowly from a stop to a lazy idle and back to a stop; the mood is in SCORE.md. Crank angle is a function of the frame number (curves in shot.json)."
+ },
+ "views": {
+  "cyl_head": {"dir": [1.0, -0.6, 0.3], "ortho": false, "zoom": 3.0, "focus": [0.03, 0.0, 0.60]},
+  "crank_cutaway": {"dir": [0.9, -1.0, 0.2], "ortho": false, "zoom": 3.2, "focus": [0.03, 0.46, 0.18]},
+  "harness": {"dir": [0.6, -1.0, 0.2], "ortho": false, "zoom": 2.6, "focus": [0.32, 0.0, 0.34]},
+  "rear_deck": {"dir": [-0.9, -0.6, 0.15], "ortho": false, "zoom": 2.4, "focus": [0.30, 0.0, 0.0]},
+  "exhaust_stand": {"dir": [0.4, -1.0, -0.3], "ortho": false, "zoom": 2.2, "focus": [0.21, 0.0, -0.35]}
+ },
+ "materials": {
+  "engine_green": {"base": "#39413a", "rough": 0.55, "metallic": 0.2, "wear": "#9aa08f", "wear_amount": 0.6, "grime": 0.75},
+  "alu_worn": {"base": "#9c9fa2", "rough": 0.30, "metallic": 1.0, "wear": "#d5d7d4", "wear_amount": 0.45, "grime": 0.45},
+  "paint_signal": {"base": "#c1121f", "rough": 0.5, "metallic": 0.1, "wear": "#e8e8e8", "wear_amount": 0.25, "grime": 0.5},
+  "heat_blued": {"base": "#4a4a52", "rough": 0.30, "metallic": 1.0, "wear": "#b8bcc5", "wear_amount": 0.35, "grime": 0.4, "tint": "#c96a2e", "tint_amount": 0.5},
+  "cast_iron": {"base": "#2c2e2d", "rough": 0.65, "metallic": 1.0, "wear": "#6a6b68", "wear_amount": 0.4, "grime": 0.85}
+ }
+}
